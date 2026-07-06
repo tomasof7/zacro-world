@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #050505;
+  color: theme("colors.bone");
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* VT323 y Press Start no necesitan antialias suave; se ven mejor crudas.
+   Se aplica en body (hereda) sin colisionar con las utilities font-* de
+   Tailwind (que generan el font-family real). */
+body {
+  -webkit-font-smoothing: none;
+}
+
+::selection {
+  background: theme("colors.bone");
+  color: theme("colors.void");
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@layer components {
+  /* Label de sistema, pequeño. */
+  .tag {
+    @apply font-term text-sm uppercase leading-none tracking-[0.15em] text-dust;
+  }
+
+  /* Caja del televisor (CRTFrame): sus hijos van todos en `absolute`, así que
+     no hay contenido en flujo del que derivar tamaño — el ancho se calcula
+     explícitamente por viewport y la altura sale de `aspect-ratio`.
+
+     Hay 4 fotos del marco, cada una con su propia proporción. En vez de
+     elegir por el ANCHO del viewport (una señal débil: una ventana angosta
+     puede ser un celular o una ventana de escritorio recortada), se elige
+     por la PROPORCIÓN real del viewport (min-aspect-ratio), tomando siempre
+     la foto cuya proporción está más cerca — así se adapta a cualquier
+     ventana de cualquier computador, no solo a los tamaños probados. Los
+     umbrales son la media geométrica entre cada par de proporciones
+     consecutivas (el punto exacto donde una foto deja de ser la más
+     parecida y empieza a serlo la siguiente):
+
+       mobile  0.563 ←→ 0.865 ←→ medium 1.328 ←→ 1.411 ←→ mid 1.500 ←→ 1.633 ←→ wide 1.778
+
+     Los insets (recorte transparente de cada foto) viajan en las mismas
+     custom properties, heredadas por el hijo que posiciona el contenido. */
+  .tv-box {
+    --ar-w: 941;
+    --ar-h: 1672;
+    --v-pad: 1rem;
+    --inset-l: 11.05%;
+    --inset-r: 11.05%;
+    --inset-t: 8.49%;
+    --inset-b: 13.40%;
+    aspect-ratio: var(--ar-w) / var(--ar-h);
+    width: min(100%, calc((100vh - var(--v-pad)) * var(--ar-w) / var(--ar-h)));
+  }
+  @media (min-aspect-ratio: 865/1000) {
+    .tv-box {
+      --ar-w: 1445;
+      --ar-h: 1088;
+      --v-pad: 3rem;
+      --inset-l: 7.20%;
+      --inset-r: 7.13%;
+      --inset-t: 8.18%;
+      --inset-b: 18.11%;
+    }
+  }
+  @media (min-aspect-ratio: 1411/1000) {
+    .tv-box {
+      --ar-w: 1536;
+      --ar-h: 1024;
+      --v-pad: 3rem;
+      --inset-l: 7.16%;
+      --inset-r: 6.84%;
+      --inset-t: 11.82%;
+      --inset-b: 17.48%;
+    }
+  }
+  @media (min-aspect-ratio: 1633/1000) {
+    .tv-box {
+      --ar-w: 1920;
+      --ar-h: 1080;
+      --v-pad: 3rem;
+      --inset-l: 5.99%;
+      --inset-r: 6.25%;
+      --inset-t: 10.56%;
+      --inset-b: 17.69%;
+    }
+  }
+
+  /* Visibilidad de cada foto del marco: una sola visible a la vez, elegida
+     por los mismos umbrales de min-aspect-ratio de arriba. */
+  .tv-frame-mobile {
+    display: block;
+  }
+  .tv-frame-medium,
+  .tv-frame-mid,
+  .tv-frame-wide {
+    display: none;
+  }
+  @media (min-aspect-ratio: 865/1000) {
+    .tv-frame-mobile {
+      display: none;
+    }
+    .tv-frame-medium {
+      display: block;
+    }
+  }
+  @media (min-aspect-ratio: 1411/1000) {
+    .tv-frame-medium {
+      display: none;
+    }
+    .tv-frame-mid {
+      display: block;
+    }
+  }
+  @media (min-aspect-ratio: 1633/1000) {
+    .tv-frame-mid {
+      display: none;
+    }
+    .tv-frame-wide {
+      display: block;
+    }
+  }
+}
+
+@layer utilities {
+  /* Ruido base (SVG inline, sin assets externos). */
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Scanlines finas (1px), planas — textura de tubo. */
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0.22) 2px
+    );
+    background-size: 100% 2px;
+  }
+
+  /* Variante clara para superficies panel. */
+  .scanlines-light {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 1px,
+      rgba(0, 0, 0, 0.07) 2px
+    );
+    background-size: 100% 2px;
+  }
+
+  /* Viñeta de tubo: oscurece bordes de la pantalla curva. */
+  .tube-vignette {
+    box-shadow:
+      inset 0 0 120px 20px rgba(0, 0, 0, 0.55),
+      inset 0 0 40px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Textura de aluminio cepillado: líneas diagonales finas y sutiles. */
+  .brushed-metal {
+    background-image: repeating-linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.28) 0px,
+      rgba(255, 255, 255, 0) 1px,
+      rgba(0, 0, 0, 0.07) 2px,
+      rgba(0, 0, 0, 0) 3px
+    );
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [class*="animate-"] {
+      animation: none !important;
+    }
+  }
+}
