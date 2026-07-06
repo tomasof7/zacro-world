@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-// Cabecera de sección tipo pantalla: título en fuente pixel centrado, con una
-// línea de metadatos en fuente term debajo.
+// Screen-style section header: centered pixel-font title with a term-font
+// metadata line below.
 
 interface SectionHeaderProps {
   title: string;

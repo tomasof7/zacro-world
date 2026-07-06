@@ -1,14 +1,14 @@
-// Campo estelar: fondo negro con puntitos blancos que parpadean, tipo pantalla
-// de espacio de consola vieja. Se usa detrás de VIDEOS y SOBRE NOSOTROS.
-// Las estrellas se generan con una secuencia determinista (mismo resultado en
-// servidor y cliente) para no romper la hidratación.
+// Starfield: black background with blinking white dots, like an old console's
+// space screen. Used behind VIDEOS and ABOUT. Stars are generated from a
+// deterministic sequence (same result on server and client) so hydration does
+// not break.
 
 interface StarfieldProps {
   count?: number;
   className?: string;
 }
 
-// PRNG simple y estable (mulberry32) para posiciones reproducibles.
+// Simple, stable PRNG (mulberry32) for reproducible positions.
 function seeded(seed: number) {
   return () => {
     seed |= 0;

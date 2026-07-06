@@ -8,32 +8,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // ============================================================
-        // Paleta ZACRO — reducida, cruda, editorial.
-        // Casi todo es negro / blanco sucio / gris. Los acentos son
-        // MÍNIMOS y planos (no neón, no gradientes).
-        // ============================================================
-        void: "#050505", // fondo de pantalla apagada (negro tubo)
-        ash: "#141414", // paneles internos
-        panel: "#d8d6ce", // superficie CLARA del menú (gris pantalla encendida)
-        smoke: "#2a2a28", // bordes suaves en oscuro
-        line: "#3a3a37", // bordes visibles
-        bone: "#eceae4", // texto principal (blanco hueso)
-        dust: "#8f8d88", // texto secundario / apagado
-        // Carcasa del televisor (aluminio plateado cepillado).
-        shell: "#b7b6b2", // cara frontal del marco
-        shellLight: "#f1f1ef", // biseles iluminados
-        shellDark: "#7d7c76", // biseles en sombra
-        bezel: "#1c1c1c", // bisel negro hundido alrededor del tubo
-        nameplate: "#5b5a54", // texto grabado sobre la carcasa
-        // Acentos de menú tipo consola (labels de iconos). Planos, no neón.
+        // ZACRO palette — reduced, raw, editorial. Mostly black / off-white /
+        // gray, with minimal flat accents (no neon, no gradients).
+        void: "#050505", // powered-off screen background (tube black)
+        ash: "#141414", // inner panels
+        panel: "#d8d6ce", // light menu surface (powered-on screen gray)
+        smoke: "#2a2a28", // soft borders on dark
+        line: "#3a3a37", // visible borders
+        bone: "#eceae4", // primary text (bone white)
+        dust: "#8f8d88", // secondary / muted text
+        // TV shell (brushed silver aluminum).
+        shell: "#b7b6b2", // frame front face
+        shellLight: "#f1f1ef", // lit bevels
+        shellDark: "#7d7c76", // shadowed bevels
+        bezel: "#1c1c1c", // sunken black bezel around the tube
+        nameplate: "#5b5a54", // engraved text on the shell
+        // Console-style menu accents (icon labels). Flat, not neon.
         menuOrange: "#d8722c",
         menuGreen: "#3f7a3a",
         menuRed: "#c23a2a",
-        led: "#ff7a1a", // LED de encendido
+        led: "#ff7a1a", // power LED
       },
       fontFamily: {
-        // pixel = bitmap NES; term = terminal de tubo; display = Oswald.
+        // pixel = NES bitmap; term = tube terminal; display = Oswald.
         pixel: ["var(--font-pixel)", "monospace"],
         term: ["var(--font-term)", "ui-monospace", "monospace"],
         mono: ["var(--font-term)", "ui-monospace", "monospace"],
@@ -44,7 +41,7 @@ const config: Config = {
         brand: "0.3em",
       },
       keyframes: {
-        // Flicker más seco y rápido (parpadeo de tubo, no dramático).
+        // Dry, fast flicker (tube blink, not dramatic).
         flicker: {
           "0%, 100%": { opacity: "1" },
           "3%": { opacity: "0.7" },
@@ -56,22 +53,22 @@ const config: Config = {
           "0%": { transform: "translateY(-100%)" },
           "100%": { transform: "translateY(100%)" },
         },
-        // Fade seco (sin desplazamiento largo, más de "aparece").
+        // Dry fade (no long travel, more of a "appear").
         fadeIn: {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
-        // Aparición corta de bloque.
+        // Short block reveal.
         blockIn: {
           "0%": { opacity: "0", transform: "translateY(6px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        // Parpadeo de cursor tipo consola.
+        // Console-style cursor blink.
         blink: {
           "0%, 49%": { opacity: "1" },
           "50%, 100%": { opacity: "0" },
         },
-        // Parpadeo tenue de estrellas del campo estelar.
+        // Faint twinkle of the starfield stars.
         twinkle: {
           "0%, 100%": { opacity: "0.25" },
           "50%": { opacity: "1" },

@@ -1,6 +1,6 @@
 # ZACRO — Conceptual Web
 
-Una web experimental tipo archivo visual, construida con referencia a la estética de AWGE. Transmisión pirata, televisor antiguo, interferencia elegante.
+An experimental visual-archive site with a retro CRT aesthetic: pirate broadcast, vintage television set, elegant interference.
 
 ## Stack
 
@@ -10,120 +10,60 @@ Una web experimental tipo archivo visual, construida con referencia a la estéti
 - **Framer Motion** (animations)
 - **Press Start 2P** + **VT323** (bitmap & terminal fonts)
 
-## Estructura
+## Architecture
+
+The entire site is wrapped in a **CRT frame** (`CRTFrame.tsx`) that simulates a vintage TV. The frame selects one of four real frame photos (`public/frame/`) based on the viewport's aspect ratio and positions each route's content inside the transparent screen cutout using percentage insets (CSS custom properties in `globals.css`).
+
+**All editable content lives in `src/data/siteContent.ts`** — text, media sources and metadata. Components never hardcode content; they consume typed data from this single source.
 
 ```
 src/
-  app/                    # Rutas principales
-    page.tsx              # / (entrada)
-    home/page.tsx         # /home (menú)
-    archive/page.tsx      # /archive
-    photos/page.tsx       # /photos
-    videos/page.tsx       # /videos
-    artists/page.tsx      # /artists
-    about/page.tsx        # /about
-    shop/page.tsx         # /shop (redirección)
-    layout.tsx            # Root layout + fuentes
+  app/                    # Routes
+    page.tsx              # /        enter cover
+    home/page.tsx         # /home    menu
+    archive/page.tsx      # /archive piece grid
+    photos/page.tsx       # /photos  editorial gallery
+    videos/page.tsx       # /videos  volume list
+    artists/page.tsx      # /artists artist polaroids
+    about/page.tsx        # /about   brand statement
+    shop/page.tsx         # /shop    redirect to Shopify
+    layout.tsx            # Root layout + fonts
 
   components/
-    CRTFrame.tsx          # 📺 Marco del televisor (envuelve toda la web)
-    EnterScreen.tsx       # Pantalla de entrada (pixelada)
-    ScreenNav.tsx         # Navegación dentro de la pantalla
-    MenuTiles.tsx         # Rejilla de iconos del menú
-    Starfield.tsx         # Campo estelar (fondos)
-    PixelEarth.tsx        # Globo terráqueo pixelado
-    PlaceholderMedia.tsx  # Placeholders para media (imágenes/videos)
-    Layout.tsx            # Shell para secciones internas
-    ArchiveGrid.tsx       # Grilla del archivo
-    ArchiveItem.tsx       # Pieza individual de archivo
-    PhotoGrid.tsx         # Galería de fotos
-    ArtistCard.tsx        # Tarjeta de artista
-    SectionHeader.tsx     # Encabezado de sección
-    StaticEffect.tsx      # Efecto de estática
-    ScreenNav.tsx         # Nav dentro de pantalla
+    CRTFrame.tsx          # TV frame wrapper (aspect ratio + insets)
+    Layout.tsx            # Shell for inner sections (nav + footer)
+    ScreenNav.tsx         # In-screen overlay navigation
+    MenuPanel.tsx         # Menu box (title bar + icon grid)
+    MenuTiles.tsx         # 2x2 icon grid
+    EnterScreen.tsx       # Enter cover + transition
+    Starfield.tsx         # Parallax star background
+    StaticEffect.tsx      # Looping video / static background
+    PixelEarth.tsx        # Pixel globe (SVG)
+    PlaceholderMedia.tsx  # Image/video with placeholder fallback
+    ArchiveGrid.tsx       # Archive collage grid
+    ArchiveItem.tsx       # Single archive piece
+    PhotoGrid.tsx         # Photo collage gallery
+    ArtistCard.tsx        # Artist polaroid card
+    SectionHeader.tsx     # Section title + metadata
 
   data/
-    siteContent.ts        # 📝 CONTENIDO CENTRALIZADO (editable)
+    siteContent.ts        # Centralized, editable content (master source)
 
   styles/
-    globals.css           # Utilidades + efectos globales
+    globals.css           # CRT insets, utilities, scanlines
 ```
 
-## Instalación & Desarrollo
+## Getting Started
 
 ```bash
 npm install
 npm run dev
-# Abre http://localhost:3000
+# http://localhost:3000
 ```
 
-## Build de Producción
+## Production Build
 
 ```bash
 npm run build
 npm run start
 ```
-
-## Editar Contenido
-
-**TODO el texto, imágenes, placeholders, colores y metadatos están en [`src/data/siteContent.ts`](src/data/siteContent.ts).**
-
-Ejemplos:
-- Cambiar marca / tagline: `brandName`, `tagline`
-- Editar menú: `homeMenuTiles` (glifo, label, color)
-- Reemplazar placeholders: `archiveItems`, `photoItems`, `videoItems`, `artistItems`
-  - Cada item tiene un campo `media` → cuando tengas assets, reemplaza el `src` y desaparece el placeholder
-- Editar textos de about: `aboutContent`
-
-## Diseño Responsivo
-
-- **Desktop/Tablet**: Marco CRT a escala completa, navegación visual
-- **Mobile**: Marco CRT adaptado a vertical, sin scroll horizontal (verificado)
-
-## Rutas
-
-| Ruta | Pantalla | Descripción |
-|------|----------|-------------|
-| `/` | Clara (pixel) | Entrada: ZACRO + PRESS START |
-| `/home` | Estática + caja menú | Rejilla de iconos 3×2, ventana MEDIA |
-| `/archive` | Oscura | Grilla de piezas de archivo |
-| `/photos` | Oscura | Galería editorial collage |
-| `/videos` | Estrellas | Lista Vol. 1/2/3 centrada |
-| `/artists` | Estrellas | Tarjetas con media de fondo + datos |
-| `/about` | Estrellas | REGLAS + sub-navegación |
-| `/shop` | (redirección) | → https://shop.zacro.co |
-
-## Features
-
-✅ Pantalla CRT con marco beige envejecido, LED, marca grabada  
-✅ Tipografía bitmap (Press Start 2P) + terminal (VT323)  
-✅ Placeholders profesionales reemplazables  
-✅ Menú tipo DOS con estática de fondo  
-✅ Campo estelar con estrellas que parpadean  
-✅ Cero overflow horizontal en móvil  
-✅ Contenido 100% centralizado (siteContent.ts)  
-✅ Responsive automático (CRT se adapta a todos los tamaños)  
-✅ Animaciones sutiles (fade, flicker, scanlines)  
-✅ Redirección /shop a Shopify externa  
-
-## Próximos Pasos
-
-1. Reemplazar glyphs de menú (▚ ◈ ▦) con iconos finales
-2. Meter tus fotos/videos en `media.src`
-3. Editar textos de `siteContent.ts`
-4. Ajustar colores en `tailwind.config.ts` si lo necesitas
-5. Deploy a Vercel / tu hosting
-
-## Deploy
-
-```bash
-# Vercel (recomendado para Next.js)
-npm install -g vercel
-vercel
-```
-
-O sube el repo a GitHub y conecta a Vercel desde el dashboard.
-
----
-
-**Hecho con Opus 4.8** 🎬

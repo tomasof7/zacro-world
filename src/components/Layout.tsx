@@ -3,20 +3,20 @@ import CRTFrame from "./CRTFrame";
 import ScreenNav from "./ScreenNav";
 import { footerContent } from "@/data/siteContent";
 
-// Shell de las secciones internas: todo vive DENTRO del televisor (CRTFrame).
-// La pantalla lleva una navegación mínima superpuesta (ScreenNav: Tierra =
-// volver a home + botón menú) y un footer centrado tipo la referencia.
-// La portada "/" NO usa este layout (dibuja su propia pantalla).
+// Shell for inner sections: everything lives inside the TV (CRTFrame). The
+// screen carries a minimal overlaid navigation (ScreenNav: Earth = back to
+// home + menu button) and a centered footer. The "/" cover does not use this
+// layout (it draws its own screen).
 
 interface LayoutProps {
   children: ReactNode;
-  /** Fondo de la pantalla: negro (espacio) o claro (menú/panel). */
+  /** Screen background: dark (space) or light (menu/panel). */
   screenTone?: "dark" | "light";
-  /** Oculta el footer (para pantallas que ocupan todo, ej. artista). */
+  /** Hide the footer (for full-bleed screens, e.g. artists). */
   hideFooter?: boolean;
-  /** Contenido a pantalla completa sin padding (ej. media de fondo). */
+  /** Full-screen content without padding (e.g. background media). */
   bleed?: boolean;
-  /** Capa de fondo fija dentro del hueco de pantalla (ej. video de fondo). */
+  /** Fixed background layer inside the screen cutout (e.g. a background video). */
   background?: ReactNode;
 }
 

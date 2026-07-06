@@ -1,14 +1,14 @@
 import type { ArchiveItem as ArchiveItemType } from "@/data/siteContent";
 import PlaceholderMedia from "./PlaceholderMedia";
 
-// Pieza de archivo. Media plana + fila de metadatos monoespaciada bajo el
-// bloque (código / categoría / año), tipo entrada de catálogo.
+// Archive piece. Flat media + a monospaced metadata row below the block
+// (code / category / year), like a catalog entry.
 
 interface ArchiveItemProps {
   item: ArchiveItemType;
 }
 
-// Cómo ocupa cada item la grilla densa en desktop (asimetría controlada).
+// How each item spans the dense desktop grid (controlled asymmetry).
 const spanClass: Record<NonNullable<ArchiveItemType["span"]>, string> = {
   sm: "lg:col-span-3 lg:row-span-1",
   md: "lg:col-span-4 lg:row-span-1",
@@ -30,7 +30,7 @@ export default function ArchiveItem({ item }: ArchiveItemProps) {
         kind={isVideo ? "video" : "photo"}
         className="flex-1"
       />
-      {/* Fila de catálogo. */}
+      {/* Catalog row. */}
       <div className="mt-1 flex items-center justify-between gap-3 font-term text-sm uppercase tracking-[0.1em]">
         <span className="truncate text-bone transition-colors group-hover:text-menuOrange">
           {item.title}

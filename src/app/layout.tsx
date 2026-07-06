@@ -3,12 +3,11 @@ import { Oswald, VT323, Press_Start_2P, Bungee } from "next/font/google";
 import "@/styles/globals.css";
 import { brandName, tagline } from "@/data/siteContent";
 
-// Fuentes del sistema CRT:
-// - pixel: "Press Start 2P" (bitmap NES) para prompts/labels tipo consola.
-// - term: "VT323" (terminal de tubo) para texto de pantalla / listas / cuerpos.
-// - display: Oswald condensada, uso residual en metadatos grandes.
-// - logo: "Bungee" (bloque retro) para el wordmark ZACRO (nameplate + portada).
-// Se exponen como CSS vars que consume tailwind.config.
+// CRT system fonts, exposed as CSS vars consumed by tailwind.config:
+// - pixel: "Press Start 2P" (NES bitmap) for console-style prompts/labels.
+// - term: "VT323" (tube terminal) for screen text / lists / bodies.
+// - display: condensed Oswald, residual use in large metadata.
+// - logo: "Bungee" (retro block) for the ZACRO wordmark (nameplate + cover).
 const pixel = Press_Start_2P({
   subsets: ["latin"],
   weight: ["400"],

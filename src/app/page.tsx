@@ -1,6 +1,6 @@
 import EnterScreen from "@/components/EnterScreen";
 
-// Ruta "/" — portada conceptual de entrada. Pantalla completa, sin nav.
+// Route "/" — conceptual enter cover. Full screen, no nav.
 export default function Page() {
   return <EnterScreen />;
 }

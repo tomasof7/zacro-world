@@ -3,9 +3,9 @@ import SectionHeader from "@/components/SectionHeader";
 import PhotoGrid from "@/components/PhotoGrid";
 import { photoItems, photosBackgroundVideo } from "@/data/siteContent";
 
-// Ruta "/photos" — galería editorial dentro del CRT, con un video en loop de
-// fondo (detrás de la grilla) oscurecido para que las fotos y el texto se
-// sigan leyendo bien encima.
+// Route "/photos" — editorial gallery inside the CRT, with a looping
+// background video (behind the grid) darkened so the photos and text stay
+// readable on top.
 export default function PhotosPage() {
   return (
     <Layout

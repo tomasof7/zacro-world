@@ -4,8 +4,8 @@ import ScreenNav from "@/components/ScreenNav";
 import Starfield from "@/components/Starfield";
 import { videoItems } from "@/data/siteContent";
 
-// Ruta "/videos" — pantalla de espacio (referencia capturas 3–4).
-// Campo estelar negro + lista centrada "Vol. 1 / Vol. 2 / Vol. 3" en pixel.
+// Route "/videos" — space screen. Black starfield + centered "Vol. 1 / Vol. 2
+// / Vol. 3" list in pixel font.
 
 export default function VideosPage() {
   return (

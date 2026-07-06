@@ -3,7 +3,7 @@ import SectionHeader from "@/components/SectionHeader";
 import ArchiveGrid from "@/components/ArchiveGrid";
 import { archiveItems } from "@/data/siteContent";
 
-// Ruta "/archive" — archivo creativo dentro del CRT. Grilla de piezas.
+// Route "/archive" — creative archive inside the CRT. Grid of pieces.
 export default function ArchivePage() {
   return (
     <Layout>

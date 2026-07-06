@@ -1,12 +1,11 @@
-// Globo terráqueo pixelado, decorativo — esquina superior izquierda de las
-// pantallas tipo "espacio" (videos / about). Dibujado a mano como grilla de
-// píxeles (SVG), original, sin assets externos.
+// Decorative pixel globe — top-left corner of the "space" screens (videos /
+// about). Hand-drawn as a pixel grid (SVG), no external assets.
 
 interface PixelEarthProps {
   className?: string;
 }
 
-// Mapa 12x12: 0 vacío, 1 océano (azul), 2 tierra (verde).
+// 12x12 map: 0 empty, 1 ocean (blue), 2 land (green).
 const MAP = [
   "000011110000",
   "001112211100",

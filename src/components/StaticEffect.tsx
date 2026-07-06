@@ -1,10 +1,10 @@
 import { artistsBackgroundVideo } from "@/data/siteContent";
 
-// Fondo del menú: el mismo video en loop que se usa detrás de /artists,
-// oscurecido, + scanlines. Se usa en /home y en el overlay de menú (ScreenNav).
+// Menu background: the same looping video used behind /artists, darkened, plus
+// scanlines. Used on /home and in the menu overlay (ScreenNav).
 
 interface StaticEffectProps {
-  /** Muestra la línea de barrido animada que recorre la pantalla. */
+  /** Show the animated sweep line that travels across the screen. */
   scanline?: boolean;
   className?: string;
 }

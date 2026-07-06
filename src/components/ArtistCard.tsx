@@ -1,8 +1,8 @@
 import type { ArtistItem } from "@/data/siteContent";
 
-// Tarjeta de artista: la polaroid ya trae el nombre escrito a mano, así que
-// se muestra completa (sin recortar ni superponer otra caja de datos encima)
-// con una leve inclinación alterna, como polaroids dejadas sobre una mesa.
+// Artist card: the polaroid already has the handwritten name, so it is shown
+// whole (no cropping or overlaid data box) with a slight alternating tilt,
+// like polaroids left on a table.
 
 interface ArtistCardProps {
   artist: ArtistItem;

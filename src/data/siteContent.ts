@@ -1,48 +1,41 @@
-// ============================================================================
-// ZACRO — Contenido centralizado del sitio.
-// Regla: NADA de texto/imagen/video debe hardcodearse en los componentes.
-// Todo el contenido editable vive aquí. Reemplaza los placeholders por los
-// assets finales cambiando `src` / `poster` cuando estén listos.
-// ============================================================================
+// Centralized site content. All editable text, media and metadata live here;
+// components never hardcode content. Replace placeholders by setting `src`.
 
 export type MediaKind = "video" | "photo" | "document";
 
 export interface MediaPlaceholder {
-  /** Etiqueta pequeña que se muestra sobre el placeholder. */
   label: string;
-  /** Proporción del bloque (Tailwind aspect-*). Ej: "16/9", "3/4", "1/1". */
+  /** Tailwind aspect ratio, e.g. "16/9", "3/4", "1/1". */
   aspect: string;
-  /** Fuente final del asset (déjalo vacío mientras sea placeholder). */
+  /** Final asset source. Leave empty while it is a placeholder. */
   src?: string;
-  /** Poster para videos (opcional). */
   poster?: string;
 }
 
 export interface NavigationItem {
   label: string;
   href: string;
-  /** Índice de archivo, estilo "00 / 01 / 02". */
+  /** Archive index, e.g. "00", "01", "02". */
   index: string;
   external?: boolean;
 }
 
-// Entrada del menú de iconos del home (rejilla tipo consola).
 export interface MenuTile {
   label: string;
   href: string;
   external?: boolean;
-  /** Ruta a la imagen del ícono (public/icons/...). */
+  /** Icon path under public/icons/. */
   icon: string;
 }
 
 export interface ArchiveItem {
   id: string;
-  code: string; // código de archivo, ej "ZC-A001"
+  code: string;
   title: string;
   category: string;
   year: string;
   media: MediaPlaceholder;
-  /** Tamaño en la grilla experimental. */
+  /** Size within the experimental grid. */
   span?: "sm" | "md" | "lg" | "wide" | "tall";
 }
 
@@ -56,7 +49,6 @@ export interface PhotoItem {
 export interface VideoItem {
   id: string;
   code: string;
-  /** Etiqueta corta de lista, tipo "Vol. 1". */
   vol: string;
   title: string;
   runtime: string;
@@ -87,7 +79,6 @@ export const navigationItems: NavigationItem[] = [
   { label: "COMPRAR", href: "/shop", index: "06", external: true },
 ];
 
-// Rejilla de iconos del home (2x2), estilo menú de consola de la referencia.
 export const homeMenuTiles: MenuTile[] = [
   { label: "COMPRAR", href: shopUrl, icon: "/icons/comprar.png", external: true },
   { label: "ARTISTAS", href: "/artists", icon: "/icons/artistas.png" },
@@ -95,8 +86,7 @@ export const homeMenuTiles: MenuTile[] = [
   { label: "SOBRE NOSOTROS", href: "/about", icon: "/icons/sobre-nosotros.png" },
 ];
 
-// Animación de transición entre "/" (entrada) y "/home" (menú): el caballo,
-// a pantalla completa, reemplaza el viejo efecto de apagado/encendido de tubo.
+// Full-screen transition played between "/" (enter) and "/home" (menu).
 export const enterTransitionVideo: MediaPlaceholder = {
   label: "ENTRADA — TRANSICIÓN AL MENÚ",
   aspect: "16/9",
@@ -104,7 +94,6 @@ export const enterTransitionVideo: MediaPlaceholder = {
 };
 
 export const heroContent = {
-  /** Texto de la pantalla de entrada (consola encendiendo). */
   enter: {
     signal: "SEÑAL DETECTADA",
     prompt: "PRESS START",
@@ -112,7 +101,6 @@ export const heroContent = {
     channel: "CH 04",
     copyright: "© " + new Date().getFullYear() + " ZACRO",
   },
-  /** Bloque hero dentro de /home. */
   home: {
     kicker: "CANAL 04 — EN VIVO",
     headline: "ARCHIVO DE TRANSMISIÓN",
@@ -244,7 +232,6 @@ export const photoItems: PhotoItem[] = [
     location: "SET NOCTURNO",
     media: { aspect: "2/3", src: "/photos/campaign-grupo-noche.jpg", label: "TRANSMISIÓN NOCTURNA" },
   },
-  // NOTA: caption/location son placeholders, edítalos cuando tengas el texto final.
   {
     id: "p8",
     caption: "REGISTRO DE ARCHIVO — 01",
@@ -277,15 +264,13 @@ export const photoItems: PhotoItem[] = [
   },
 ];
 
-// Video de fondo detrás de la grilla en /photos (ver Layout `background`).
 export const photosBackgroundVideo: MediaPlaceholder = {
   label: "FRAGMENTOS — VIDEO DE FONDO",
   aspect: "16/9",
   src: "/video/photos-background.mp4",
 };
 
-// Video de fondo detrás de las polaroids en /artists (también se reusa en el
-// fondo del menú, ver StaticEffect — ver CRTFrame `background`).
+// Also reused as the menu background (see StaticEffect / CRTFrame).
 export const artistsBackgroundVideo: MediaPlaceholder = {
   label: "ARTISTAS — VIDEO DE FONDO",
   aspect: "16/9",
@@ -347,7 +332,6 @@ export const artistItems: ArtistItem[] = [
   },
 ];
 
-// About: pantalla limpia, sólo el texto de marca (sin links ni sub-nav).
 export const aboutContent = {
   paragraphs: [
     "ZACRO es una marca de streetwear creada para quienes viven la moda como identidad, no como uniforme.",

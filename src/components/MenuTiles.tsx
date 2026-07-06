@@ -4,10 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import type { MenuTile } from "@/data/siteContent";
 
-// Rejilla de iconos tipo menú de consola (referencia física ZACRO). Cuadrícula
-// 2x2 con divisores entre celdas, ícono propio en imagen (public/icons/...) y
-// label oscuro (la rejilla vive siempre sobre el panel claro del menú), con
-// una entrada escalonada al montar para un acabado más pulido.
+// Console-style icon menu grid. 2x2 grid with dividers between cells, an image
+// icon per tile (public/icons/...) and a dark label (the grid always sits on
+// the light menu panel), with a staggered entrance on mount.
 
 interface MenuTilesProps {
   tiles: MenuTile[];
@@ -20,7 +19,6 @@ export default function MenuTiles({ tiles, onNavigate }: MenuTilesProps) {
       {tiles.map((tile, i) => {
         const content = (
           <>
-            {/* Ícono. */}
             <span className="flex h-16 items-end justify-center transition-transform group-hover:-translate-y-0.5 sm:h-20">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -29,7 +27,6 @@ export default function MenuTiles({ tiles, onNavigate }: MenuTilesProps) {
                 className="h-14 w-14 object-contain sm:h-20 sm:w-20"
               />
             </span>
-            {/* Label, fuente pixel. */}
             <span className="mt-2.5 block text-center font-pixel text-[9px] uppercase leading-tight text-void sm:text-[11px]">
               {tile.label}
             </span>

@@ -3,8 +3,8 @@ import ScreenNav from "@/components/ScreenNav";
 import Starfield from "@/components/Starfield";
 import { aboutContent } from "@/data/siteContent";
 
-// Ruta "/about" — pantalla de espacio tipo terminal, limpia: sólo el texto de
-// marca centrado sobre las estrellas, sin sub-navegación ni enlaces.
+// Route "/about" — clean terminal-style space screen: just the brand text
+// centered over the stars, no sub-navigation or links.
 
 export default function AboutPage() {
   const lastIndex = aboutContent.paragraphs.length - 1;

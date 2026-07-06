@@ -9,9 +9,9 @@ import PixelEarth from "./PixelEarth";
 import MenuPanel from "./MenuPanel";
 import StaticEffect from "./StaticEffect";
 
-// Navegación superpuesta DENTRO de la pantalla. No es un navbar: es un par de
-// controles tipo OSD — la Tierra pixelada (arriba-izq) que vuelve a /home, y un
-// botón MENÚ (arriba-der) que abre la rejilla de iconos sobre estática.
+// Overlaid navigation inside the screen. Not a navbar: a pair of OSD-style
+// controls — the pixel Earth (top-left) that returns to /home, and a MENU
+// button (top-right) that opens the icon grid over static.
 
 interface ScreenNavProps {
   tone?: "dark" | "light";
@@ -30,7 +30,7 @@ export default function ScreenNav({ tone = "dark" }: ScreenNavProps) {
   return (
     <>
       <div className="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-3 py-2.5 sm:px-4">
-        {/* Tierra = volver a home (oculta si ya estás en home). */}
+        {/* Earth = back to home (hidden when already on home). */}
         {!onHome ? (
           <Link href="/home" aria-label="Volver al inicio" className="group">
             <PixelEarth className="transition-transform group-hover:scale-110" />
@@ -39,7 +39,7 @@ export default function ScreenNav({ tone = "dark" }: ScreenNavProps) {
           <span />
         )}
 
-        {/* Botón menú (oculto en /home: la rejilla ya está a la vista). */}
+        {/* Menu button (hidden on /home: the grid is already visible). */}
         {!onHome ? (
           <button
             type="button"
@@ -55,7 +55,7 @@ export default function ScreenNav({ tone = "dark" }: ScreenNavProps) {
         )}
       </div>
 
-      {/* Overlay del menú: estática + rejilla de iconos. */}
+      {/* Menu overlay: static + icon grid. */}
       <AnimatePresence>
         {open && (
           <motion.div

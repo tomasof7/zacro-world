@@ -3,9 +3,9 @@ import ScreenNav from "@/components/ScreenNav";
 import ArtistCard from "@/components/ArtistCard";
 import { artistItems, artistsBackgroundVideo } from "@/data/siteContent";
 
-// Ruta "/artists" — pantalla con las polaroids de cada artista, como si
-// estuvieran dejadas sobre una mesa (leve inclinación alterna), con un video
-// en loop de fondo (oscurecido para que las polaroids se lean bien encima).
+// Route "/artists" — screen with each artist's polaroid, as if left on a table
+// (slight alternating tilt), over a looping background video (darkened so the
+// polaroids read well on top).
 
 const TILTS: Array<"left" | "right"> = ["left", "right", "right", "left"];
 

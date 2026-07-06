@@ -1,15 +1,15 @@
 import type { PhotoItem } from "@/data/siteContent";
 import PlaceholderMedia from "./PlaceholderMedia";
 
-// Galería editorial tipo collage. En desktop no es una cuadrícula uniforme:
-// cada figura toma distinto ancho y algunas se desplazan en vertical para
-// generar espacio negativo y ritmo irregular. Mobile: 1 columna vertical.
+// Editorial collage gallery. On desktop it is not a uniform grid: each figure
+// takes a different width and some shift vertically to create negative space
+// and irregular rhythm. Mobile: single vertical column.
 
 interface PhotoGridProps {
   items: PhotoItem[];
 }
 
-// Patrón de composición (se repite si hay más items). ancho de columna + offset.
+// Composition pattern (repeats when there are more items): column width + offset.
 const layout = [
   "sm:col-span-4",
   "sm:col-span-2 sm:mt-16",
