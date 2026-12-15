@@ -10,8 +10,22 @@ const config: Config = {
       screens: {
         // Horizontal TV: same threshold that swaps the frame in globals.css.
         tv: { raw: "(min-aspect-ratio: 865/1000)" },
+        // Vertical TV on the shortest phones.
+        "phone-low": {
+          raw: "(max-aspect-ratio: 864/1000) and (max-height: 590px)",
+        },
+        // Horizontal TV with room to spare (desktop, large tablets).
+        "tv-wide": {
+          raw: "(min-aspect-ratio: 865/1000) and (min-width: 900px)",
+        },
+        // Same, on short laptop windows: tighter so the sizes stay visible.
+        "tv-low": {
+          raw: "(min-aspect-ratio: 865/1000) and (min-width: 900px) and (max-height: 740px)",
+        },
         // Horizontal TV on a phone lying on its side.
-        "tv-short": { raw: "(min-aspect-ratio: 865/1000) and (max-height: 500px)" },
+        "tv-short": {
+          raw: "(min-aspect-ratio: 865/1000) and (max-height: 500px)",
+        },
       },
       colors: {
         // ZACRO palette — reduced, raw, editorial. Mostly black / off-white /
@@ -40,7 +54,12 @@ const config: Config = {
         pixel: ["var(--font-pixel)", "monospace"],
         term: ["var(--font-term)", "ui-monospace", "monospace"],
         mono: ["var(--font-term)", "ui-monospace", "monospace"],
-        display: ["var(--font-display)", "Arial Narrow", "Impact", "sans-serif"],
+        display: [
+          "var(--font-display)",
+          "Arial Narrow",
+          "Impact",
+          "sans-serif",
+        ],
         logo: ["var(--font-logo)", "Impact", "sans-serif"],
       },
       letterSpacing: {

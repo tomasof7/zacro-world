@@ -72,6 +72,8 @@ export interface ShopSize {
 export interface ShopView {
   label: string;
   src: string;
+  /** Pixel-art thumbnail (44x44) for the inventory slot. */
+  thumb: string;
   kind: "video" | "cutout" | "photo";
   alt: string;
 }
@@ -359,9 +361,16 @@ export const shopContent = {
     price: "$380.000",
     edition: 30,
     // Show the exact pairs left. Keep false while the inventory is not up to
-    // date: sizes stay selectable and stock is confirmed on WhatsApp.
+    // date: sizes stay selectable and stock is settled on WhatsApp.
     showStock: false as boolean,
-    pitch: "Solo se hicieron treinta pares.",
+    program: "ZACRAMENTO_001.EXE",
+    pitch: "Numeradas del 01 al 30. Únicas.",
+    payment: "Contra entrega en Bogotá",
+    priceWindow: {
+      title: "PRECIO.EXE",
+      status: "NINGÚN NÚMERO SE REPITE",
+      refuse: "IMPOSIBLE",
+    },
     sizes: [
       { size: 38, stock: 0 },
       { size: 39, stock: 5 },
@@ -371,16 +380,17 @@ export const shopContent = {
       { size: 43, stock: 2 },
     ] as ShopSize[],
     views: [
-      { label: "VIVO", src: "/shop/zacramento-001.mp4", kind: "video", alt: "Video de las botas Zacramento 001" },
-      { label: "CABALLO", src: "/shop/lado-caballo.webp", kind: "cutout", alt: "Bota miel con el caballo grabado en el costado" },
-      { label: "CRUZ", src: "/shop/lado-cruz.webp", kind: "cutout", alt: "Bota miel con la cruz grabada y el herraje de caballo en la lengua" },
-      { label: "SUELA", src: "/shop/suela.webp", kind: "cutout", alt: "Suela marcada 30/30" },
-      { label: "CAJA", src: "/shop/caja.webp", kind: "photo", alt: "Par de botas dentro de la caja Zacro" },
+      { label: "VIVO", src: "/shop/zacramento-001.mp4", thumb: "/shop/mini-vivo.png", kind: "video", alt: "Video de las botas Zacramento 001" },
+      { label: "CABALLO", src: "/shop/lado-caballo.webp", thumb: "/shop/mini-caballo.png", kind: "cutout", alt: "Bota miel con el caballo grabado en el costado" },
+      { label: "CRUZ", src: "/shop/lado-cruz.webp", thumb: "/shop/mini-cruz.png", kind: "cutout", alt: "Bota miel con la cruz grabada y el herraje de caballo en la lengua" },
+      { label: "SUELA", src: "/shop/suela.webp", thumb: "/shop/mini-suela.png", kind: "cutout", alt: "Suela con el número 30 de 30" },
+      { label: "CAJA", src: "/shop/caja.webp", thumb: "/shop/mini-caja.png", kind: "photo", alt: "Par de botas dentro de la caja Zacro" },
     ] as ShopView[],
     ticker: [
       "EDICIÓN DE 30 PARES",
       "CABALLO DE METAL EN LA LENGUA",
-      "SUELA MARCADA 30/30",
+      "SUELA NUMERADA DEL 01 AL 30",
+      "CONTRA ENTREGA EN BOGOTÁ",
       "LLAME YA",
       "SEÑAL PIRATA DESDE BOGOTÁ",
     ],
@@ -394,7 +404,6 @@ export const shopContent = {
   },
   copy: {
     pickSize: "MARCA TU TALLA",
-    confirmStock: "Confirmamos por chat",
     soldOut: "AGOTADA",
     ctaIdle: "MARCA TU TALLA",
     question: "Preguntar",

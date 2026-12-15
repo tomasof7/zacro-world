@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { shopContent } from "@/data/siteContent";
 import type { ShopView } from "@/data/siteContent";
+import PriceWindow, { PriceStrip } from "./PriceWindow";
 import { orderLink, questionLink, readVia, waitlistLink } from "@/lib/whatsapp";
 
 // Pirate teleshopping channel. Picture on one side, order panel on the other
@@ -49,6 +50,7 @@ export default function Teleshop() {
   const [size, setSize] = useState<number | null>(null);
   const [via, setVia] = useState("WEB");
   const keypad = useRef<HTMLDivElement>(null);
+  const picture = useRef<HTMLElement>(null);
 
   // After mount: the tag lives in sessionStorage, which the server cannot see.
   useEffect(() => setVia(readVia()), []);
@@ -58,23 +60,23 @@ export default function Teleshop() {
   const left = product.sizes.find((s) => s.size === size)?.stock ?? 0;
   const total = product.sizes.reduce((sum, s) => sum + s.stock, 0);
 
-  const status = !product.showStock
-    ? copy.confirmStock
-    : size === null
+  const stockNote =
+    size === null
       ? `Quedan ${total} de ${product.edition} pares`
       : left <= 2
         ? `Talla ${size}: ${left === 1 ? "último par" : `últimos ${left} pares`}`
         : `Talla ${size}: quedan ${left} pares`;
 
   const ctaClass =
-    "flex min-h-[52px] w-full items-center justify-center px-3 py-3 text-center font-pixel text-[10px] uppercase leading-relaxed sm:text-xs";
+    "bevel-out flex min-h-[52px] w-full items-center justify-center px-3 py-3 text-center font-pixel text-[10px] uppercase leading-relaxed sm:text-xs";
 
   return (
     <div className="flex min-h-full flex-col tv:h-full tv:flex-row">
       {/* PICTURE */}
       <section
+        ref={picture}
         aria-label={selling ? product.name : next.name}
-        className={`relative min-h-[150px] flex-1 overflow-hidden tv:h-full tv:w-[54%] tv:flex-none ${
+        className={`relative min-h-[132px] phone-low:min-h-[104px] flex-1 overflow-hidden tv:h-full tv:w-[54%] tv:flex-none ${
           selling && view.kind === "cutout" ? "bg-panel" : "bg-void"
         }`}
       >
@@ -122,11 +124,7 @@ export default function Teleshop() {
           {selling ? product.channel : next.channel}
         </p>
 
-        {selling && (
-          <p className="price-burst absolute bottom-1 right-1 z-20 flex h-[88px] w-[88px] -rotate-12 items-center justify-center bg-menuRed font-logo text-[13px] text-bone tv:bottom-4 tv:right-4 tv:h-[min(10rem,32vh)] tv:w-[min(10rem,32vh)] tv:text-[clamp(14px,3.4vh,24px)]">
-            {product.price}
-          </p>
-        )}
+        {selling && <PriceWindow bounds={picture} />}
       </section>
 
       {/* ORDER PANEL */}
@@ -136,14 +134,23 @@ export default function Teleshop() {
           aria-hidden
         />
 
-        {/* Dark strip behind the MENU button, which sits over this panel when the
-            TV is horizontal. */}
-        <div aria-hidden className="hidden h-11 shrink-0 bg-void tv:block" />
+        {/* Title bar of the order program. It also backs the MENU button, which
+            sits over this panel when the TV is horizontal. */}
+        <p
+          aria-hidden
+          className="hidden h-11 shrink-0 items-center bg-void px-4 font-pixel text-[10px] text-bone tv:flex"
+        >
+          <span className="hidden tv-wide:inline tv-short:hidden">
+            {selling ? product.program : next.channel}
+          </span>
+        </p>
 
-        {/* View selector, glued to the picture like the buttons under a screen. */}
+        {selling && <PriceStrip />}
+
+        {/* Inventory: one pixel-art slot per view. */}
         {selling && (
           <div
-            className="relative flex shrink-0 border-b-2 border-black/30 tv-short:hidden"
+            className="relative grid shrink-0 grid-cols-5 gap-1 p-1.5 tv:px-3 tv:pb-0 tv:pt-3 tv-wide:gap-2 tv-wide:px-7 tv-wide:pt-5 tv-low:pt-2.5 tv-short:hidden"
             role="group"
             aria-label="Cambiar la imagen"
           >
@@ -153,12 +160,21 @@ export default function Teleshop() {
                 type="button"
                 onClick={() => setViewIndex(i)}
                 aria-pressed={i === viewIndex}
-                className={`min-h-[44px] flex-1 font-term text-[15px] leading-none sm:text-lg ${
+                className={`flex flex-col items-center gap-0.5 px-0.5 pb-1 pt-1 font-term text-[15px] leading-none tv-wide:text-lg ${
                   i === viewIndex
-                    ? "bg-void text-bone"
-                    : "text-void hover:bg-black/10"
+                    ? "bevel-in bg-void text-bone"
+                    : "bevel-out bg-panel text-void hover:brightness-105"
                 }`}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={v.thumb}
+                  alt=""
+                  className={`h-8 w-8 phone-low:hidden tv-wide:h-[min(4rem,9vh)] tv-wide:w-[min(4rem,9vh)] tv-low:h-9 tv-low:w-9 ${
+                    i === viewIndex && v.kind === "cutout" ? "bg-panel" : ""
+                  }`}
+                  style={{ imageRendering: "pixelated" }}
+                />
                 {v.label}
               </button>
             ))}
@@ -167,15 +183,15 @@ export default function Teleshop() {
 
         <div
           key={channel}
-          className={`animate-fadeIn relative flex flex-1 flex-col px-3 py-3 tv:overflow-y-auto tv:px-7 tv:py-5 tv-short:px-3 tv-short:py-1.5`}
+          className={`animate-fadeIn relative flex flex-1 flex-col px-3 py-3 tv:overflow-y-auto tv-wide:px-7 tv-wide:py-5 tv-low:py-2 tv-short:px-3 tv-short:py-1.5`}
         >
-          <p className="hidden font-term text-xl leading-none text-menuRed tv:mt-auto tv:block tv-short:hidden">
+          <p className="hidden font-term text-xl leading-none text-menuRed tv:mt-auto tv:block tv-low:text-base tv-short:hidden">
             {onAir}
           </p>
-          <h1 className="font-logo text-[22px] leading-none tv:mt-2 tv:text-[clamp(20px,2.9vw,42px)] tv-short:text-[17px]">
+          <h1 className="font-logo text-[22px] leading-none tv:mt-2 tv:text-[clamp(17px,min(2.9vw,5vh),42px)] tv-short:text-[17px]">
             {selling ? product.name : next.name}
           </h1>
-          <p className="mt-1.5 max-w-[34ch] font-term text-xl leading-tight tv:text-2xl tv-short:hidden">
+          <p className="mt-1.5 max-w-[36ch] font-term text-lg phone-low:text-base leading-[1.05] tv-wide:text-2xl tv-low:mt-1 tv-low:text-xl tv-short:hidden">
             {selling ? product.pitch : next.pitch}
           </p>
 
@@ -186,7 +202,7 @@ export default function Teleshop() {
                 role="group"
                 aria-label={copy.pickSize}
                 tabIndex={-1}
-                className="mt-3 grid grid-cols-6 gap-1 outline-offset-4 tv:mt-5 tv:gap-2 tv-short:mt-1.5 tv-short:gap-1"
+                className="mt-3 grid grid-cols-6 gap-1 outline-offset-4 tv-wide:mt-5 tv-wide:gap-2 tv-low:mt-2.5 tv-short:mt-1.5 tv-short:gap-1"
               >
                 {product.sizes.map(({ size: n, stock }) => (
                   <button
@@ -198,20 +214,22 @@ export default function Teleshop() {
                     aria-label={
                       stock === 0 ? `Talla ${n}, ${copy.soldOut}` : `Talla ${n}`
                     }
-                    className={`h-11 border-2 font-pixel text-[11px] tv:text-[13px] ${
+                    className={`h-11 font-pixel text-[11px] tv-wide:text-[13px] ${
                       n === size
-                        ? "border-void bg-void text-bone"
+                        ? "bevel-in bg-void text-bone"
                         : stock === 0
-                          ? "cursor-not-allowed border-black/20 text-black/40 line-through"
-                          : "border-void hover:bg-black/10"
+                          ? "cursor-not-allowed text-black/40 line-through"
+                          : "bevel-out hover:brightness-105"
                     }`}
                   >
                     {n}
                   </button>
                 ))}
               </div>
-              <div className="mt-1 flex items-center justify-between gap-3 font-term text-lg leading-none tv:mb-auto tv:mt-2 tv:text-xl tv-short:mt-0 tv-short:text-base">
-                <p aria-live="polite">{status}</p>
+              <div className="mt-1 flex items-center justify-between gap-3 font-term text-lg leading-none tv:mb-auto tv-wide:mt-2 tv-wide:text-xl tv-low:mt-0 tv-low:text-lg tv-short:mt-0 tv-short:text-base">
+                <p aria-live="polite">
+                  {product.showStock ? stockNote : product.payment}
+                </p>
                 <a
                   href={questionLink(via)}
                   target="_blank"

@@ -29,10 +29,10 @@ export default function ScreenNav({ tone = "dark" }: ScreenNavProps) {
 
   return (
     <>
-      <div className="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-3 py-2.5 sm:px-4">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between px-3 py-2.5 sm:px-4">
         {/* Earth = back to home (hidden when already on home). */}
         {!onHome ? (
-          <Link href="/home" aria-label="Volver al inicio" className="group">
+          <Link href="/home" aria-label="Volver al inicio" className="group pointer-events-auto">
             <PixelEarth className="transition-transform group-hover:scale-110" />
           </Link>
         ) : (
@@ -46,7 +46,7 @@ export default function ScreenNav({ tone = "dark" }: ScreenNavProps) {
             onClick={() => setOpen((v) => !v)}
             aria-label="Menú"
             aria-expanded={open}
-            className={`font-term text-base uppercase tracking-[0.15em] hover:text-bone ${textColor}`}
+            className={`pointer-events-auto font-term text-base uppercase tracking-[0.15em] hover:text-bone ${textColor}`}
           >
             {open ? "[ X ]" : "[ MENÚ ]"}
           </button>

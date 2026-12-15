@@ -41,7 +41,7 @@ export function orderLink(size: number, via: string): string {
       `Talla: *${size}*`,
       `Precio: ${price}`,
       "",
-      "¿Me confirman disponibilidad y envío? Estoy en:",
+      "¿Sigue disponible mi talla? Estoy en (ciudad):",
     ],
     via,
   );

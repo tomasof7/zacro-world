@@ -133,14 +133,37 @@ body {
     background-size: 100% 2px;
   }
 
-  /* Teleshopping price burst: 16-point star. */
-  .price-burst {
-    clip-path: polygon(
-      50% 0%, 58% 11%, 69% 4%, 73% 17%, 85% 15%, 84% 28%, 96% 31%, 90% 42%,
-      100% 50%, 90% 58%, 96% 69%, 84% 72%, 85% 85%, 73% 83%, 69% 96%, 58% 89%,
-      50% 100%, 42% 89%, 31% 96%, 27% 83%, 15% 85%, 16% 72%, 4% 69%, 10% 58%,
-      0% 50%, 10% 42%, 4% 31%, 16% 28%, 15% 15%, 27% 17%, 31% 4%, 42% 11%
-    );
+  /* Hard two-tone edges of old desktop software: raised and sunken. */
+  .bevel-out {
+    box-shadow:
+      inset -1px -1px 0 #55534c,
+      inset 1px 1px 0 #ffffff,
+      inset -2px -2px 0 #9b988d,
+      0 0 0 1px #050505;
+  }
+  .bevel-in {
+    box-shadow:
+      inset 1px 1px 0 #55534c,
+      inset -1px -1px 0 #ffffff;
+  }
+
+  /* Pixel horse: 12 frames of 52x27 in one strip. --px is the size of a pixel. */
+  .pixel-horse {
+    width: calc(52 * var(--px));
+    height: calc(27 * var(--px));
+    background: url("/shop/caballo-sprite.png") 0 0 / 1200% 100% no-repeat;
+    image-rendering: pixelated;
+    animation: pixel-horse 0.72s steps(12) infinite;
+  }
+  @keyframes pixel-horse {
+    to {
+      background-position: 109.0909% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pixel-horse {
+      animation: none;
+    }
   }
 
   /* Tube vignette: darkens the edges of the curved screen. */

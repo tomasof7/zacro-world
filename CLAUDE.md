@@ -37,7 +37,7 @@ The entire site is wrapped in a **CRT frame component** (`CRTFrame.tsx`) that si
 | `/videos` | Video list | Uses data from `videoItems` | Starfield background |
 | `/artists` | Artist cards | `ArtistCard.tsx` | Starfield background |
 | `/about` | Brand statement | Text-only | Starfield background |
-| `/shop` | Teleshopping channel | `Teleshop.tsx` | Picture + light order panel |
+| `/shop` | Teleshopping channel | `Teleshop.tsx`, `PriceWindow.tsx` | Picture + light order panel |
 
 ### Component Hierarchy
 
