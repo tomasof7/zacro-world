@@ -26,7 +26,7 @@ src/
     videos/page.tsx       # /videos  volume list
     artists/page.tsx      # /artists artist polaroids
     about/page.tsx        # /about   brand statement
-    shop/page.tsx         # /shop    redirect to Shopify
+    shop/page.tsx         # /shop    teleshopping channel → WhatsApp
     layout.tsx            # Root layout + fonts
 
   components/
@@ -67,3 +67,15 @@ npm run dev
 npm run build
 npm run start
 ```
+
+## Shop (WhatsApp teleshopping)
+
+`/shop` is a channel inside the TV. The visitor picks a size and WhatsApp opens
+with the order already written. Everything is edited in `src/data/siteContent.ts`:
+
+- `whatsappNumber` — number that receives the orders (digits only, with country code).
+- `shopContent.product.sizes` — pairs left per size. Update it after every sale; `0` shows the size as sold out.
+- `instagramUrl` — empty hides the INSTAGRAM link; paste the new profile URL to bring it back.
+
+Share links with a tag to know which post sells: `zacro.world/?via=reel-caballo`
+makes the order arrive with `Ref: REEL-CABALLO`.

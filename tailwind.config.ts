@@ -7,6 +7,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Horizontal TV: same threshold that swaps the frame in globals.css.
+        tv: { raw: "(min-aspect-ratio: 865/1000)" },
+        // Horizontal TV on a phone lying on its side.
+        "tv-short": { raw: "(min-aspect-ratio: 865/1000) and (max-height: 500px)" },
+      },
       colors: {
         // ZACRO palette — reduced, raw, editorial. Mostly black / off-white /
         // gray, with minimal flat accents (no neon, no gradients).
@@ -41,6 +47,17 @@ const config: Config = {
         brand: "0.3em",
       },
       keyframes: {
+        // Teleshopping crawl: the track holds the text twice, so -50% loops.
+        crawl: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        // Burst of static when the channel or the view changes.
+        zap: {
+          "0%": { opacity: "0.95" },
+          "60%": { opacity: "0.7" },
+          "100%": { opacity: "0" },
+        },
         // Dry, fast flicker (tube blink, not dramatic).
         flicker: {
           "0%, 100%": { opacity: "1" },
@@ -75,6 +92,8 @@ const config: Config = {
         },
       },
       animation: {
+        crawl: "crawl 26s linear infinite",
+        zap: "zap 0.28s steps(4) both",
         flicker: "flicker 4s infinite steps(1)",
         scanline: "scanline 7s linear infinite",
         fadeIn: "fadeIn 0.4s ease-out both",

@@ -67,6 +67,8 @@ body {
     --inset-b: 13.40%;
     aspect-ratio: var(--ar-w) / var(--ar-h);
     width: min(100%, calc((100vh - var(--v-pad)) * var(--ar-w) / var(--ar-h)));
+    /* dvh: keeps the whole TV visible while the mobile address bar is open. */
+    width: min(100%, calc((100dvh - var(--v-pad)) * var(--ar-w) / var(--ar-h)));
   }
   @media (min-aspect-ratio: 865/1000) {
     .tv-box {
@@ -101,41 +103,6 @@ body {
       --inset-b: 17.69%;
     }
   }
-
-  /* Visibility of each frame photo: only one visible at a time, chosen by the
-     same min-aspect-ratio thresholds as above. */
-  .tv-frame-mobile {
-    display: block;
-  }
-  .tv-frame-medium,
-  .tv-frame-mid,
-  .tv-frame-wide {
-    display: none;
-  }
-  @media (min-aspect-ratio: 865/1000) {
-    .tv-frame-mobile {
-      display: none;
-    }
-    .tv-frame-medium {
-      display: block;
-    }
-  }
-  @media (min-aspect-ratio: 1411/1000) {
-    .tv-frame-medium {
-      display: none;
-    }
-    .tv-frame-mid {
-      display: block;
-    }
-  }
-  @media (min-aspect-ratio: 1633/1000) {
-    .tv-frame-mid {
-      display: none;
-    }
-    .tv-frame-wide {
-      display: block;
-    }
-  }
 }
 
 @layer utilities {
@@ -164,6 +131,16 @@ body {
       rgba(0, 0, 0, 0.07) 2px
     );
     background-size: 100% 2px;
+  }
+
+  /* Teleshopping price burst: 16-point star. */
+  .price-burst {
+    clip-path: polygon(
+      50% 0%, 58% 11%, 69% 4%, 73% 17%, 85% 15%, 84% 28%, 96% 31%, 90% 42%,
+      100% 50%, 90% 58%, 96% 69%, 84% 72%, 85% 85%, 73% 83%, 69% 96%, 58% 89%,
+      50% 100%, 42% 89%, 31% 96%, 27% 83%, 15% 85%, 16% 72%, 4% 69%, 10% 58%,
+      0% 50%, 10% 42%, 4% 31%, 16% 28%, 15% 15%, 27% 17%, 31% 4%, 42% 11%
+    );
   }
 
   /* Tube vignette: darkens the edges of the curved screen. */

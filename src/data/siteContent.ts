@@ -63,11 +63,28 @@ export interface ArtistItem {
   media: MediaPlaceholder;
 }
 
+export interface ShopSize {
+  size: number;
+  /** Pairs left. 0 shows the size as sold out. Update after every sale. */
+  stock: number;
+}
+
+export interface ShopView {
+  label: string;
+  src: string;
+  kind: "video" | "cutout" | "photo";
+  alt: string;
+}
+
 export const brandName = "ZACRO";
 
 export const tagline = "TRANSMISIÓN NO AUTORIZADA";
 
-export const shopUrl = "https://i15jxn-zf.myshopify.com";
+// The shop lives inside the TV (route "/shop"); orders close on WhatsApp.
+export const shopUrl = "/shop";
+
+// Full international number, digits only. This is the only place to change it.
+export const whatsappNumber = "573017873862";
 
 export const navigationItems: NavigationItem[] = [
   { label: "INICIO", href: "/home", index: "00" },
@@ -76,14 +93,14 @@ export const navigationItems: NavigationItem[] = [
   { label: "VIDEOS", href: "/videos", index: "03" },
   { label: "ARTISTAS", href: "/artists", index: "04" },
   { label: "SOBRE NOSOTROS", href: "/about", index: "05" },
-  { label: "COMPRAR", href: "/shop", index: "06", external: true },
+  { label: "COMPRAR", href: "/shop", index: "06" },
 ];
 
 export const homeMenuTiles: MenuTile[] = [
-  { label: "COMPRAR", href: shopUrl, icon: "/icons/comprar.png", external: true },
-  { label: "ARTISTAS", href: "/artists", icon: "/icons/artistas.png" },
-  { label: "FRAGMENTOS", href: "/photos", icon: "/icons/fotos.png" },
-  { label: "SOBRE NOSOTROS", href: "/about", icon: "/icons/sobre-nosotros.png" },
+  { label: "COMPRAR", href: shopUrl, icon: "/icons/comprar.webp" },
+  { label: "ARTISTAS", href: "/artists", icon: "/icons/artistas.webp" },
+  { label: "FRAGMENTOS", href: "/photos", icon: "/icons/fotos.webp" },
+  { label: "SOBRE NOSOTROS", href: "/about", icon: "/icons/sobre-nosotros.webp" },
 ];
 
 // Full-screen transition played between "/" (enter) and "/home" (menu).
@@ -308,29 +325,81 @@ export const artistItems: ArtistItem[] = [
   {
     id: "ar1",
     name: "Juseb",
-    media: { label: "Juseb", aspect: "4/5", src: "/artists/juseb.png" },
+    media: { label: "Juseb", aspect: "4/5", src: "/artists/juseb.webp" },
   },
   {
     id: "ar2",
     name: "Tyler",
-    media: { label: "Tyler", aspect: "4/5", src: "/artists/tyler.png" },
+    media: { label: "Tyler", aspect: "4/5", src: "/artists/tyler.webp" },
   },
   {
     id: "ar3",
     name: "Tomás",
-    media: { label: "Tomás", aspect: "4/5", src: "/artists/tomas.png" },
+    media: { label: "Tomás", aspect: "4/5", src: "/artists/tomas.webp" },
   },
   {
     id: "ar4",
     name: "Thiago",
-    media: { label: "Thiago", aspect: "4/5", src: "/artists/thiago.png" },
+    media: { label: "Thiago", aspect: "4/5", src: "/artists/thiago.webp" },
   },
   {
     id: "ar5",
     name: "Cris",
-    media: { label: "Cris", aspect: "4/5", src: "/artists/cris.png" },
+    media: { label: "Cris", aspect: "4/5", src: "/artists/cris.webp" },
   },
 ];
+
+// Teleshopping channel (route "/shop"). Channel 01 sells the current drop,
+// channel 02 is the scrambled teaser that collects the waitlist for the next.
+export const shopContent = {
+  onAir: "TELEVENTA",
+  product: {
+    channel: "CH 01",
+    name: "ZACRAMENTO 001",
+    price: "$380.000",
+    edition: 30,
+    // Show the exact pairs left. Keep false while the inventory is not up to
+    // date: sizes stay selectable and stock is confirmed on WhatsApp.
+    showStock: false as boolean,
+    pitch: "Solo se hicieron treinta pares.",
+    sizes: [
+      { size: 38, stock: 0 },
+      { size: 39, stock: 5 },
+      { size: 40, stock: 6 },
+      { size: 41, stock: 7 },
+      { size: 42, stock: 2 },
+      { size: 43, stock: 2 },
+    ] as ShopSize[],
+    views: [
+      { label: "VIVO", src: "/shop/zacramento-001.mp4", kind: "video", alt: "Video de las botas Zacramento 001" },
+      { label: "CABALLO", src: "/shop/lado-caballo.webp", kind: "cutout", alt: "Bota miel con el caballo grabado en el costado" },
+      { label: "CRUZ", src: "/shop/lado-cruz.webp", kind: "cutout", alt: "Bota miel con la cruz grabada y el herraje de caballo en la lengua" },
+      { label: "SUELA", src: "/shop/suela.webp", kind: "cutout", alt: "Suela marcada 30/30" },
+      { label: "CAJA", src: "/shop/caja.webp", kind: "photo", alt: "Par de botas dentro de la caja Zacro" },
+    ] as ShopView[],
+    ticker: [
+      "EDICIÓN DE 30 PARES",
+      "CABALLO DE METAL EN LA LENGUA",
+      "SUELA MARCADA 30/30",
+      "LLAME YA",
+      "SEÑAL PIRATA DESDE BOGOTÁ",
+    ],
+  },
+  next: {
+    channel: "CH 02",
+    name: "SEÑAL CODIFICADA",
+    pitch: "Aquí viene el próximo par. Es negro. No podemos mostrar más.",
+    cta: "QUIERO LAS NEGRAS",
+    src: "/shop/senal-codificada.png",
+  },
+  copy: {
+    pickSize: "MARCA TU TALLA",
+    confirmStock: "Confirmamos por chat",
+    soldOut: "AGOTADA",
+    ctaIdle: "MARCA TU TALLA",
+    question: "Preguntar",
+  },
+};
 
 export const aboutContent = {
   paragraphs: [
@@ -340,8 +409,9 @@ export const aboutContent = {
   ],
 };
 
-export const instagramUrl =
-  "https://www.instagram.com/zacro_______________?igsh=ZDlqeTBvNWpzYXRm&utm_source=qr";
+// Leave empty to hide the INSTAGRAM link everywhere.
+export const instagramUrl: string =
+  "https://www.instagram.com/zacro______________/";
 
 export const footerContent = {
   brandLine: "ZACRO — TRANSMISIÓN NO AUTORIZADA",
@@ -349,8 +419,16 @@ export const footerContent = {
   channel: "CH 04",
   year: "© " + new Date().getFullYear() + " ZACRO",
   links: [
-    { label: "INSTAGRAM", href: instagramUrl, external: true },
-    { label: "TIENDA", href: shopUrl, external: true },
-    { label: "CONTACTO", href: instagramUrl, external: true },
+    ...(instagramUrl
+      ? [{ label: "INSTAGRAM", href: instagramUrl, external: true }]
+      : []),
+    { label: "TIENDA", href: shopUrl, external: false },
+    {
+      label: "CONTACTO",
+      href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        "Hola ZACRO, les escribo desde la página.",
+      )}`,
+      external: true,
+    },
   ],
 };

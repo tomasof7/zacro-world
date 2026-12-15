@@ -37,7 +37,7 @@ The entire site is wrapped in a **CRT frame component** (`CRTFrame.tsx`) that si
 | `/videos` | Video list | Uses data from `videoItems` | Starfield background |
 | `/artists` | Artist cards | `ArtistCard.tsx` | Starfield background |
 | `/about` | Brand statement | Text-only | Starfield background |
-| `/shop` | External redirect | Client redirect | → Shopify |
+| `/shop` | Teleshopping channel | `Teleshop.tsx` | Picture + light order panel |
 
 ### Component Hierarchy
 
@@ -173,7 +173,7 @@ archiveItems.push({
 
 ## Special Notes
 
-- **Shop redirect** (`/shop`) uses client-side `useRouter().push()` to redirect to Shopify external URL
+- **Shop** (`/shop`) builds the WhatsApp order link in `src/lib/whatsapp.ts`; number, price and stock live in `siteContent.ts`
 - **Background videos** (photos, artists pages) are defined in `siteContent.ts` and passed to `CRTFrame` or rendered with static layers
 - **Static/flicker effect** is a repeating scanline animation + optional opacity flicker (see `StaticEffect.tsx` and Tailwind keyframes)
 - **Language**: Content is primarily Spanish; keep translations consistent if adding English variants

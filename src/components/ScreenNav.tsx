@@ -25,7 +25,7 @@ export default function ScreenNav({ tone = "dark" }: ScreenNavProps) {
   useEffect(() => setOpen(false), [pathname]);
 
   const onHome = pathname === "/home";
-  const textColor = tone === "light" ? "text-void/70" : "text-dust";
+  const textColor = tone === "light" ? "text-void/70" : "text-bone";
 
   return (
     <>

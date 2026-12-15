@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Oswald, VT323, Press_Start_2P, Bungee } from "next/font/google";
 import "@/styles/globals.css";
+import ViaTracker from "@/components/ViaTracker";
 import { brandName, tagline } from "@/data/siteContent";
 
 // CRT system fonts, exposed as CSS vars consumed by tailwind.config:
@@ -37,6 +38,14 @@ const logo = Bungee({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.zacro.world"),
+  openGraph: {
+    siteName: brandName,
+    locale: "es_CO",
+    type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image" },
   title: `${brandName} — ${tagline}`,
   description:
     "Archivo visual y transmisión de ZACRO. Fútbol, calle e interferencia.",
@@ -59,6 +68,7 @@ export default function RootLayout({
       className={`${pixel.variable} ${term.variable} ${display.variable} ${logo.variable}`}
     >
       <body className="bg-black font-term text-bone antialiased">
+        <ViaTracker />
         {children}
       </body>
     </html>
